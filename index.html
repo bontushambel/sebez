@@ -217,7 +217,33 @@
       text-transform: uppercase;
       letter-spacing: 2px;
       text-align: center;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem;
+      cursor: pointer;
+      list-style: none;
+    }
+
+    .payment .payment-label::-webkit-details-marker {
+      display: none;
+    }
+
+    .payment .payment-label:focus-visible {
+      outline: 2px solid #f5c842;
+      outline-offset: 4px;
+    }
+
+    .payment[open] .payment-label {
       margin-bottom: 1rem;
+    }
+
+    .payment-toggle-icon {
+      transition: transform 0.2s ease;
+    }
+
+    .payment[open] .payment-toggle-icon {
+      transform: rotate(180deg);
     }
 
     .payment-grid {
@@ -446,8 +472,11 @@
     </div>
 
     <!-- PAYMENT - Last -->
-    <div class="payment">
-      <div class="payment-label"><i class="fas fa-hand-holding-usd"></i> Payment Options</div>
+    <details class="payment">
+      <summary class="payment-label">
+        <i class="fas fa-hand-holding-usd"></i> Payment Options
+        <i class="fas fa-chevron-down payment-toggle-icon" aria-hidden="true"></i>
+      </summary>
 
       <div class="payment-grid">
         <!-- Telebirr -->
@@ -494,7 +523,7 @@
       <div class="payment-hint">
         <i class="fas fa-info-circle"></i> Click the number or "Copy" to copy the account
       </div>
-    </div>
+    </details>
 
     <!-- Footer -->
     <div class="footer">
